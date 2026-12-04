@@ -1,3 +1,4 @@
+
 name: Grade activities
 
 on:
@@ -70,7 +71,7 @@ jobs:
           # Activity discovery
           # -----------------------------------------------------
 
-          activity_prefixes = ("PRE_", "LAB_", "L")
+          activity_prefixes = ("PRE_", "LAB_", "L", "P")
 
           activities = sorted(
               (
@@ -191,7 +192,7 @@ jobs:
                       "❌ No valid activity directories were found.\n\n"
                   )
                   file.write(
-                      "An activity must start with `PRE_`, `LAB_`, or `L` "
+                      "An activity must start with `PRE_`, `LAB_`, `L`, or `P` "
                       "and contain `src/` and `tests/`.\n"
                   )
               else:
