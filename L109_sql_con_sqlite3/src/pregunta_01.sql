@@ -1,3 +1,4 @@
+
 --
 --  La base de datos tiene tres tablas:
 --
@@ -14,10 +15,7 @@
 --  Escriba una consulta que retorne la suma de la columna `c12` de la
 --  tabla `tbl1`.
 --
---  Resultado esperado:
---
---     SUM(c12)
---  0  15137.63
---
---  Escriba su consulta debajo de esta línea.
+
+SELECT SUM(c12)
+FROM tbl1;
 --
