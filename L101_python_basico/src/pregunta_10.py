@@ -1,14 +1,18 @@
+import gzip
+from pathlib import Path
+
+
 def pregunta_10():
-    """
-    Para cada registro del archivo, en el mismo orden en que aparecen,
-    retorne una tupla con la letra de la primera columna (`letter`), la
-    cantidad de elementos de la cuarta columna (`codes`) y la cantidad de
-    pares de la quinta columna (`metrics`). El resultado es una lista con una
-    tupla por registro.
+    ruta = Path(__file__).resolve().parents[1] / "data" / "data.csv.gz"
+    resultado = []
 
-    Ejemplo del formato de la respuesta:
+    with gzip.open(ruta, "rt", encoding="utf-8") as archivo:
+        for fila in archivo:
+            columnas = fila.strip().split("\t")
+            letra = columnas[0]
+            cantidad_codigos = len(columnas[3].split(","))
+            cantidad_metricas = len(columnas[4].split(","))
 
-        [("E", 3, 5), ("A", 3, 4), ("B", 4, 4), ...]
-    """
+            resultado.append((letra, cantidad_codigos, cantidad_metricas))
 
-    raise NotImplementedError
+    return resultado

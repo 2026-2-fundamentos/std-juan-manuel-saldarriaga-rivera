@@ -1,12 +1,21 @@
+import gzip
+from pathlib import Path
+
+
 def pregunta_12():
-    """
-    Para cada letra de la primera columna (`letter`), sume todos los valores
-    numéricos de los pares `clave:valor` de la quinta columna (`metrics`).
-    Retorne un diccionario `{letra: suma}` con las letras en orden alfabético.
+    ruta = Path(__file__).resolve().parents[1] / "data" / "data.csv.gz"
+    sumas = {}
 
-    Ejemplo del formato de la respuesta:
+    with gzip.open(ruta, "rt", encoding="utf-8") as archivo:
+        for fila in archivo:
+            columnas = fila.strip().split("\t")
+            letra = columnas[0]
+            total = 0
 
-        {"A": 177, "B": 187, "C": 114, ...}
-    """
+            for par in columnas[4].split(","):
+                clave, valor = par.split(":")
+                total += int(valor)
 
-    raise NotImplementedError
+            sumas[letra] = sumas.get(letra, 0) + total
+
+    return dict(sorted(sumas.items()))

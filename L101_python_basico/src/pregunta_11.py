@@ -1,13 +1,17 @@
+import gzip
+from pathlib import Path
+
+
 def pregunta_11():
-    """
-    La cuarta columna (`codes`) contiene letras minúsculas separadas por
-    comas. Para cada una de esas letras, sume los valores de la segunda
-    columna (`value`) de los registros en los que aparece. Retorne un
-    diccionario `{letra: suma}` con las letras en orden alfabético.
+    ruta = Path(__file__).resolve().parents[1] / "data" / "data.csv.gz"
+    sumas = {}
 
-    Ejemplo del formato de la respuesta:
+    with gzip.open(ruta, "rt", encoding="utf-8") as archivo:
+        for fila in archivo:
+            columnas = fila.strip().split("\t")
+            valor = int(columnas[1])
 
-        {"a": 122, "b": 49, "c": 91, ...}
-    """
+            for letra in set(columnas[3].split(",")):
+                sumas[letra] = sumas.get(letra, 0) + valor
 
-    raise NotImplementedError
+    return dict(sorted(sumas.items()))

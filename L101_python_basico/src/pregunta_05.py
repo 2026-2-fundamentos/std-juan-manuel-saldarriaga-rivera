@@ -1,12 +1,22 @@
+import gzip
+from pathlib import Path
+
+
 def pregunta_05():
-    """
-    Para cada letra de la primera columna (`letter`), encuentre el valor
-    máximo y el valor mínimo de la segunda columna (`value`). Retorne una lista
-    de tuplas `(letra, máximo, mínimo)` ordenada alfabéticamente por la letra.
+    ruta = Path(__file__).resolve().parents[1] / "data" / "data.csv.gz"
+    valores = {}
 
-    Ejemplo del formato de la respuesta:
+    with gzip.open(ruta, "rt", encoding="utf-8") as archivo:
+        for fila in archivo:
+            columnas = fila.strip().split("\t")
+            letra = columnas[0]
+            valor = int(columnas[1])
 
-        [("A", 9, 2), ("B", 9, 1), ...]
-    """
+            if letra not in valores:
+                valores[letra] = [valor, valor]
+            else:
+                valores[letra][0] = max(valores[letra][0], valor)
+                valores[letra][1] = min(valores[letra][1], valor)
 
-    raise NotImplementedError
+    return [(letra, valores[letra][0], valores[letra][1])
+            for letra in sorted(valores)]
